@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .gallery img {
+            width: 200px; /* Consistent smaller width */
+            height: auto; /* Maintain aspect ratio */
+            object-fit: cover; /* Ensure image fills area without gaps */
+            display: block; /* Remove inline spacing */
+            border: 2px solid #333; /* Border tightly follows edges */
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+            cursor: pointer; /* Indicate clickable */
+        }
+        .gallery img:hover {
+            transform: scale(1.2);
+            z-index: 1;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .fullscreen {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8); /* Semi-transparent background */
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .fullscreen img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain; /* Preserve aspect ratio in fullscreen */
+            border: 3px solid #fff; /* White border for fullscreen */
+            border-radius: 5px;
+            cursor: pointer; /* Indicate clickable to close */
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif; /* Elegant font */
+            font-size: 3.5rem; /* Larger font size (56px) */
+            color: #fff; /* White text for visibility */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Enhanced shadow for readability */
+            text-align: center; /* Center the title */
+            margin-bottom: 30px; /* Space below title */
+        }
+    </style>
+</head>
+<body>
+    <h1>My Art Gallery</h1>
+    <div class="gallery" id="gallery">
+        <!-- Images will be added dynamically -->
+    </div>
+    <div class="fullscreen" id="fullscreen">
+        <img id="fullscreen-img" src="" alt="Fullscreen Art Piece">
+    </div>
+
+    <script>
+        // Array of image URLs (replace with your own image URLs or local paths)
+        const images = [
+            '1.png',
+            '2.png',
+            '3.png',
+            '4.png',
+            '5.png',
+            '6.png',
+            '7.png',
+            '8.png',
+            '9.png',
+            '10.png',
+            '11.png',
+            '12.png',
+            '13.png',
+            '14.png',
+        ];
+
+        // Get the gallery and fullscreen containers
+        const gallery = document.getElementById('gallery');
+        const fullscreen = document.getElementById('fullscreen');
+        const fullscreenImg = document.getElementById('fullscreen-img');
+
+        // Dynamically add images to the gallery
+        images.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Art Piece';
+            img.addEventListener('click', () => {
+                // Show fullscreen view with clicked image
+                fullscreenImg.src = src;
+                fullscreen.style.display = 'flex';
+            });
+            gallery.appendChild(img);
+        });
+
+        // Close fullscreen view when clicking the image
+        fullscreenImg.addEventListener('click', () => {
+            fullscreen.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
